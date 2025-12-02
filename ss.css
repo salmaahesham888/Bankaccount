@@ -1,0 +1,274 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5; /* Light grey background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 800px;
+    overflow: hidden;
+    /* Removed redundant opacity: 0 from container - we hide main-content instead */
+}
+
+/* --- Header Styling --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    border-bottom: 1px solid #eee;
+    position: relative;
+}
+
+.login-message {
+    font-weight: 500;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.app-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    color: #555;
+}
+
+/* NEW AUTH INPUT STYLING */
+.auth-inputs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    margin-right: 15px; /* Space before guest indicator */
+}
+
+.auth-inputs input {
+    background-color: #eee;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9em;
+    width: 60px; /* Smaller width for input fields */
+    text-align: center;
+}
+
+.auth-inputs input::placeholder {
+    color: #555;
+    opacity: 1; /* Ensure placeholder is visible */
+}
+
+.auth-inputs .arrow {
+    color: #555;
+    font-weight: 900;
+    font-size: 1.2em;
+}
+/* END NEW AUTH INPUT STYLING */
+
+.guest-indicator {
+    background-color: #000;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+
+/* ---------------------------------------------------- */
+/* --- Dashboard Visibility (CRITICAL LOGIN STYLES) --- */
+/* ---------------------------------------------------- */
+.main-content {
+    display: flex;
+    padding: 25px;
+    gap: 25px;
+    
+    /* Hides the dashboard by default */
+    opacity: 0; 
+    
+    /* Prevents clicking on hidden elements */
+    pointer-events: none; 
+    
+    /* Adds a smooth fade-in effect when JS changes opacity to 1 */
+    transition: all 1s ease-in-out; 
+}
+
+.left-panel {
+    flex: 2;
+}
+
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- Balance Card --- */
+.balance-card {
+    background-color: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.balance-card h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.1em;
+}
+
+.balance-date {
+    font-size: 0.8em;
+    color: #666;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+#current-balance {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+/* --- Transaction List --- */
+.movements-container {
+    margin-top: 20px;
+}
+
+.movement-item {
+    display: flex;
+    justify-content: space-between;
+    background-color: #fff;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.deposit {
+    background-color: #e7f9ed;
+}
+
+.withdrawal {
+    background-color: #fdecea;
+}
+
+.movement-type {
+    font-weight: 600;
+}
+
+.movement-date {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.movement-value {
+    font-weight: bold;
+}
+
+/* --- Action Buttons (Right Panel) --- */
+.action-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action-button.transfer {
+    background-color: #ffc107; /* Orange/Yellow */
+}
+
+.action-button.loan {
+    background-color: #28a745; /* Green */
+}
+
+.action-button.close-account {
+    background-color: #dc3545; /* Red */
+}
+
+.action-button .input-group {
+    display: flex;
+    align-items: center;
+}
+
+.action-button input { /* Targeting all inputs in action buttons */
+    width: 60px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-align: right;
+    font-size: 0.9em;
+}
+
+.action-button input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.action-button .arrow {
+    margin-left: 10px;
+    font-size: 1.2em;
+}
+
+/* --- Developer Tools Simulation (Footer) --- */
+.dev-tools {
+    background-color: #242424;
+    color: #ccc;
+    font-family: monospace;
+    font-size: 0.9em;
+    padding: 10px 15px;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.dev-tools .tool-item {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .main-content {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    /* ... (rest of media queries for smaller screens) ... */
+} 
+.main-content {
+    /* ... layout properties ... */
+    opacity: 0;
+    pointer-events: none;
+    transition: all 1s ease-in-out; 
+}

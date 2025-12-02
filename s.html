@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Dashboard</title>
+    <link rel="stylesheet" href="ss.css">
+</head>
+<body> 
+    
+    <div class="container">
+        <header class="header">
+            <p class="login-message">Log in to get started</p>
+            <div class="app-logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+            </div>
+            
+            <div class="auth-inputs">
+                <input type="text" placeholder="user" class="user-input">
+                <input type="password" placeholder="PIN" class="pin-input">
+                <button class="arrow">→</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="left-panel">
+                <section class="balance-card">
+                    <h3>Current balance</h3>
+                    <p class="balance-date">As of 05/03/2037</p>
+                    <div id="current-balance">0000€</div> 
+                      
+                    <section id="movements-container" class="movements-container">
+                        <div class="movement-item withdrawal">
+                            <div class="movement-details">
+                                <span class="movement-type">6 WITHDRAWAL</span>
+                            </div>
+                            <div class="movement-value text-red-700">
+                                -130€
+                            </div>
+                        </div>
+
+                        <div class="movement-item withdrawal">
+                            <div class="movement-details">
+                                <span class="movement-type">5 WITHDRAWAL</span>
+                            </div>
+                            <div class="movement-value text-red-700">
+                                -650€
+                            </div>
+                        </div>
+
+                        <div class="movement-item deposit">
+                            <div class="movement-details">
+                                <span class="movement-type">4 DEPOSIT</span>
+                            </div>
+                            <div class="movement-value text-green-700">
+                                3000€
+                            </div>
+                        </div>
+
+                        <div class="movement-item withdrawal">
+                            <div class="movement-details">
+                                <span class="movement-type">3 WITHDRAWAL</span>
+                            </div>
+                            <div class="movement-value text-red-700">
+                                -400€
+                            </div>
+                        </div>
+
+                        <div class="movement-item deposit">
+                            <div class="movement-details">
+                                <span class="movement-type">2 DEPOSIT</span>
+                            </div>
+                            <div class="movement-value text-green-700">
+                                450€
+                            </div>
+                        </div>
+
+                        <div class="movement-item deposit">
+                            <div class="movement-details">
+                                <span class="movement-type">1 DEPOSIT</span>
+                            </div>
+                            <div class="movement-value text-green-700">
+                                200€
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="movements-summary">
+                        <span>IN <span id="summary-value-in">0000€</span></span>
+                        <span>OUT <span id="summary-out">0000€</span></span>
+                        <span>INTEREST <span id="summary-interest">0000€</span></span>
+                        <button id="sort-button">↓ SORT</button>
+                    </div>
+                    <p class="logout-timer">You will be logged out in 05:00</p>
+
+                </section> </div> <div class="right-panel">
+                <div class="action-button transfer">
+                    <h4>Transfer money</h4>
+                    <div class="input-group">
+                        <input type="text" placeholder="Transfer to" id="transfer-to-input">
+                        <input type="text" placeholder="Amount" id="amount-input">
+                        <button id="arrow">→</button>
+                    </div>
+                </div>
+                
+                <div class="action-button loan">
+                    <h4>Request loan</h4>
+                    <div class="input-group">
+                        <input type="text" placeholder="Amount" id="loan-input">
+                        <button id="loan-button">→</button>
+                    </div>
+                </div>
+                
+                <div class="action-button close-account">
+                    <h4>Close account</h4>
+                    <div class="input-group">
+                        <input type="text" placeholder="Confirm user" id="confirm-user-input">
+                        <input type="password" placeholder="Confirm PIN" id="confirm-pin-input"> <button id="arrow1">→</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    <script src="sss.js"></script>   
+</body>
+</html>
